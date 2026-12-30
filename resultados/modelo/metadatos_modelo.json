@@ -1,0 +1,338 @@
+{
+  "arch": "efficientnet_b0",
+  "class_names": [
+    "sana",
+    "mildiu",
+    "oidio",
+    "yesca"
+  ],
+  "input_size": 224,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "preprocessing": {
+    "equalize_resolution": false,
+    "suppress_background": false,
+    "equalized_side_px": 256,
+    "letterbox_square": false
+  },
+  "deployed_variant": "crudo_anisotropo",
+  "seed": 42,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "best_epoch": 11,
+  "temperature": 1.788393944140777,
+  "tau": 0.9052605612983189,
+  "test_metrics": {
+    "accuracy": 0.9952456418383518,
+    "balanced_accuracy": 0.9966090821610227,
+    "macro_f1": 0.9957731243168202,
+    "ece_uncalibrated": 0.006403351568844412,
+    "ece_calibrated": 0.00659589895449774
+  },
+  "efficiency": {
+    "parameters": 4012672,
+    "size_mb": 15.582747459411621,
+    "gmacs": 0.384603872,
+    "latency_ms": {
+      "cpu_p50": 21.875377500009563,
+      "cpu_p95": 24.268848449878533,
+      "gpu_p50": 9.587678000116284,
+      "gpu_p95": 10.86198885009253
+    }
+  },
+  "split_counts": {
+    "entrenamiento": 3146,
+    "validacion": 619,
+    "test": 631
+  },
+  "training_data": [
+    {
+      "source": "ngld",
+      "reference": "Dharrao, M., Dharrao, D., Sonawane, R. y Zade, N. (2025), Niphad Grape Leaf Disease Dataset",
+      "doi": "10.17632/8nnd2ypcv3.5",
+      "license": "CC BY 4.0"
+    },
+    {
+      "source": "esca_alessandrini",
+      "reference": "Alessandrini et al. (2021), ESCA-dataset",
+      "doi": "10.17632/89cnxc58kj.1",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "ablation": [
+    {
+      "Variante": "crudo_anisotropo",
+      "Elegida (solo validación)": "sí",
+      "Semillas": 3,
+      "Macro-F1 validación (media)": 0.9933099676,
+      "Recall mínimo enfermas validación (media)": 0.9829686443,
+      "Pérdida de primer plano enfermas validación": 0.0,
+      "Exceso medio en el fondo (validación)": -0.1839343788,
+      "Exceso medio en el fondo (validación, control sobre la entrada enmascarada)": -0.1839343788,
+      "Imágenes de test interno": 631,
+      "Macro-F1 test (media)": 0.9919547243,
+      "Macro-F1 test (desv. típ.)": 0.0033396364,
+      "Exactitud test (media)": 0.9926043317,
+      "Exactitud sana esca_alessandrini (test)": 1.0,
+      "Exactitud sana ngld (test)": 0.9861111111,
+      "Exceso de activación en el fondo · sana esca_alessandrini (test)": -0.0022808423,
+      "Exceso de activación en el fondo · sana ngld (test)": -0.3584792739,
+      "Exceso medio en el fondo (test)": -0.1803800581,
+      "Imágenes de campo de dominio": 24,
+      "Exactitud campo de dominio (media)": 0.3055555556,
+      "Exactitud campo de dominio (desv. típ.)": 0.0636468847
+    },
+    {
+      "Variante": "isotropo_256",
+      "Elegida (solo validación)": "no",
+      "Semillas": 3,
+      "Macro-F1 validación (media)": 0.9910385039,
+      "Recall mínimo enfermas validación (media)": 0.9784946237,
+      "Pérdida de primer plano enfermas validación": 0.0,
+      "Exceso medio en el fondo (validación)": -0.1424333279,
+      "Exceso medio en el fondo (validación, control sobre la entrada enmascarada)": -0.1424333279,
+      "Imágenes de test interno": 631,
+      "Macro-F1 test (media)": 0.9812865485,
+      "Macro-F1 test (desv. típ.)": 0.0167194675,
+      "Exactitud test (media)": 0.9862651875,
+      "Exactitud sana esca_alessandrini (test)": 0.9925373134,
+      "Exactitud sana ngld (test)": 0.9768518519,
+      "Exceso de activación en el fondo · sana esca_alessandrini (test)": 0.0260666822,
+      "Exceso de activación en el fondo · sana ngld (test)": -0.31344191,
+      "Exceso medio en el fondo (test)": -0.1436876139,
+      "Imágenes de campo de dominio": 24,
+      "Exactitud campo de dominio (media)": 0.2222222222,
+      "Exactitud campo de dominio (desv. típ.)": 0.1272937693
+    },
+    {
+      "Variante": "isotropo_exg_256",
+      "Elegida (solo validación)": "no",
+      "Semillas": 3,
+      "Macro-F1 validación (media)": 0.9885895455,
+      "Recall mínimo enfermas validación (media)": 0.9715016167,
+      "Pérdida de primer plano enfermas validación": 0.2887324726,
+      "Exceso medio en el fondo (validación)": -0.2318126897,
+      "Exceso medio en el fondo (validación, control sobre la entrada enmascarada)": -0.2402211739,
+      "Imágenes de test interno": 631,
+      "Macro-F1 test (media)": 0.9877104942,
+      "Macro-F1 test (desv. típ.)": 0.0039851054,
+      "Exactitud test (media)": 0.9889064976,
+      "Exactitud sana esca_alessandrini (test)": 1.0,
+      "Exactitud sana ngld (test)": 0.9722222222,
+      "Exceso de activación en el fondo · sana esca_alessandrini (test)": -0.0115866042,
+      "Exceso de activación en el fondo · sana ngld (test)": -0.4229258763,
+      "Exceso medio en el fondo (test)": -0.2172562403,
+      "Imágenes de campo de dominio": 24,
+      "Exactitud campo de dominio (media)": 0.4444444444,
+      "Exactitud campo de dominio (desv. típ.)": 0.1339395939
+    }
+  ],
+  "safety_gate": {
+    "tau": 0.9052605612983189,
+    "max_energy": -4.58992348584754,
+    "max_mahalanobis": 98.61170061301104,
+    "min_foliar_fraction": 0.22211380004882814,
+    "use_foliar_gate": false,
+    "alpha_total": 0.05,
+    "alpha_barrier": 0.025,
+    "validation_abstention_target": 0.05,
+    "validation_joint_coverage": 0.9579967689822294,
+    "embedding_dimension": 1280,
+    "covariance_shrinkage": 0.012750004618860646
+  },
+  "ood_benchmark_intradomain": [
+    {
+      "Comparación": "OOD intradominio NGLD: Bacterial Leaf Spot frente al test interno de NGLD",
+      "Unidad": "imagen (grupo dHash)",
+      "Puntuación": "Confianza calibrada (MSP)",
+      "Positivos (n)": 365,
+      "Negativos (n)": 100,
+      "AUROC_OOD": 0.9368493151,
+      "IC95 AUROC inferior": 0.9048798602,
+      "IC95 AUROC superior": 0.9632219594,
+      "FPR@95TPR": 0.29
+    },
+    {
+      "Comparación": "OOD intradominio NGLD: Bacterial Leaf Spot frente al test interno de NGLD",
+      "Unidad": "imagen (grupo dHash)",
+      "Puntuación": "Energía libre (−E)",
+      "Positivos (n)": 365,
+      "Negativos (n)": 100,
+      "AUROC_OOD": 0.9292876712,
+      "IC95 AUROC inferior": 0.896671468,
+      "IC95 AUROC superior": 0.9553867808,
+      "FPR@95TPR": 0.34
+    },
+    {
+      "Comparación": "OOD intradominio NGLD: Bacterial Leaf Spot frente al test interno de NGLD",
+      "Unidad": "imagen (grupo dHash)",
+      "Puntuación": "Distancia de Mahalanobis (−d)",
+      "Positivos (n)": 365,
+      "Negativos (n)": 100,
+      "AUROC_OOD": 0.4674520548,
+      "IC95 AUROC inferior": 0.4034589726,
+      "IC95 AUROC superior": 0.52837836,
+      "FPR@95TPR": 1.0
+    },
+    {
+      "Comparación": "OOD intradominio de campo: especímenes OOD frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Confianza calibrada (MSP)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 32,
+      "AUROC_OOD": 0.478125,
+      "IC95 AUROC inferior": 0.303125,
+      "IC95 AUROC superior": 0.6546875,
+      "FPR@95TPR": 0.96875
+    },
+    {
+      "Comparación": "OOD intradominio de campo: especímenes OOD frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Energía libre (−E)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 32,
+      "AUROC_OOD": 0.578125,
+      "IC95 AUROC inferior": 0.4140625,
+      "IC95 AUROC superior": 0.7390625,
+      "FPR@95TPR": 0.96875
+    },
+    {
+      "Comparación": "OOD intradominio de campo: especímenes OOD frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Distancia de Mahalanobis (−d)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 32,
+      "AUROC_OOD": 0.3484375,
+      "IC95 AUROC inferior": 0.2046875,
+      "IC95 AUROC superior": 0.5015625,
+      "FPR@95TPR": 1.0
+    },
+    {
+      "Comparación": "OOD intradominio de campo: OOD foliar frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Confianza calibrada (MSP)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 11,
+      "AUROC_OOD": 0.2909090909,
+      "IC95 AUROC inferior": 0.1227272727,
+      "IC95 AUROC superior": 0.5,
+      "FPR@95TPR": 1.0
+    },
+    {
+      "Comparación": "OOD intradominio de campo: OOD foliar frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Energía libre (−E)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 11,
+      "AUROC_OOD": 0.3772727273,
+      "IC95 AUROC inferior": 0.1818181818,
+      "IC95 AUROC superior": 0.6,
+      "FPR@95TPR": 1.0
+    },
+    {
+      "Comparación": "OOD intradominio de campo: OOD foliar frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Distancia de Mahalanobis (−d)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 11,
+      "AUROC_OOD": 0.6272727273,
+      "IC95 AUROC inferior": 0.4044318182,
+      "IC95 AUROC superior": 0.8318181818,
+      "FPR@95TPR": 1.0
+    },
+    {
+      "Comparación": "OOD intradominio de campo: OOD no foliar frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Confianza calibrada (MSP)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 21,
+      "AUROC_OOD": 0.5761904762,
+      "IC95 AUROC inferior": 0.380952381,
+      "IC95 AUROC superior": 0.7547619048,
+      "FPR@95TPR": 0.9523809524
+    },
+    {
+      "Comparación": "OOD intradominio de campo: OOD no foliar frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Energía libre (−E)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 21,
+      "AUROC_OOD": 0.6833333333,
+      "IC95 AUROC inferior": 0.5095238095,
+      "IC95 AUROC superior": 0.8380952381,
+      "FPR@95TPR": 0.9523809524
+    },
+    {
+      "Comparación": "OOD intradominio de campo: OOD no foliar frente a hojas de dominio",
+      "Unidad": "espécimen físico",
+      "Puntuación": "Distancia de Mahalanobis (−d)",
+      "Positivos (n)": 20,
+      "Negativos (n)": 21,
+      "AUROC_OOD": 0.2023809524,
+      "IC95 AUROC inferior": 0.0761904762,
+      "IC95 AUROC superior": 0.3571428571,
+      "FPR@95TPR": 1.0
+    },
+    {
+      "Comparación": "Referencia entre dominios: test interno frente a todos los OOD",
+      "Unidad": "imagen (grupo dHash o espécimen)",
+      "Puntuación": "Confianza calibrada (MSP)",
+      "Positivos (n)": 631,
+      "Negativos (n)": 145,
+      "AUROC_OOD": 0.9184545604,
+      "IC95 AUROC inferior": 0.8872639965,
+      "IC95 AUROC superior": 0.9456318267,
+      "FPR@95TPR": 0.3862068966
+    },
+    {
+      "Comparación": "Referencia entre dominios: test interno frente a todos los OOD",
+      "Unidad": "imagen (grupo dHash o espécimen)",
+      "Puntuación": "Energía libre (−E)",
+      "Positivos (n)": 631,
+      "Negativos (n)": 145,
+      "AUROC_OOD": 0.8997978032,
+      "IC95 AUROC inferior": 0.8651994312,
+      "IC95 AUROC superior": 0.9305613674,
+      "FPR@95TPR": 0.4275862069
+    },
+    {
+      "Comparación": "Referencia entre dominios: test interno frente a todos los OOD",
+      "Unidad": "imagen (grupo dHash o espécimen)",
+      "Puntuación": "Distancia de Mahalanobis (−d)",
+      "Positivos (n)": 631,
+      "Negativos (n)": 145,
+      "AUROC_OOD": 0.5051751462,
+      "IC95 AUROC inferior": 0.4429319691,
+      "IC95 AUROC superior": 0.5675236799,
+      "FPR@95TPR": 0.9586206897
+    }
+  ],
+  "ood_benchmark_aggregate": {
+    "auroc_ood": 0.9368493150684931,
+    "fpr_at_95_tpr": 0.29,
+    "rejection_rate_at_tau": 0.5700000000000001,
+    "rejection_rate_dual_gate": 0.5700000000000001,
+    "ood_images": 100
+  },
+  "package_versions": {
+    "torch": "2.14.1+cu130",
+    "timm": "1.0.11"
+  },
+  "created_utc": "2026-12-30T11:44:39+00:00",
+  "agronomic_disclaimer": "Los síntomas foliares de la yesca (raya de tigre) son una manifestación tardía e interanual de una enfermedad vascular de la madera; no constituyen un diagnóstico temprano de la madera."
+}

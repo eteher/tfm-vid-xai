@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Diagnóstico orientativo de hojas de vid con probabilidades calibradas y mapa de activación.">
+  <title>Diagnóstico foliar de la vid</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono-192.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <img class="cabecera__icono" src="icono-192.svg" alt="" width="40" height="40">
+    <div>
+      <h1 class="cabecera__titulo">Diagnóstico foliar de la vid</h1>
+      <p class="cabecera__subtitulo">Hoja sana, mildiu, oídio y yesca</p>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="tarjeta" aria-labelledby="titulo-captura">
+      <h2 id="titulo-captura">Fotografiar una hoja</h2>
+      <p>Encuadre una única lámina foliar, plana y bien iluminada.</p>
+      <details class="guia">
+        <summary>Haz y envés: qué ve el sistema y qué debe comprobar en campo</summary>
+        <ul>
+          <li>El sistema analiza solo el <strong>haz</strong> (cara superior) de la hoja.</li>
+          <li>Mildiu (<em>Plasmopara viticola</em>): las manchas de aceite del haz se confirman
+            girando la hoja; en el <strong>envés</strong> debe verse la esporulación blanquecina
+            de los esporangióforos.</li>
+          <li>Erinosis (<em>Colomerus vitis</em>): se confirma por las erineas, un fieltro
+            blanquecino o pardo, en las concavidades del envés.</li>
+          <li>Yesca: sus síntomas foliares pueden confundirse con una carencia de magnesio
+            (clorosis internerval en cuña, con enrojecimiento) o con el virus del enrollado
+            de la vid (GLRaV); no equivalen a un diagnóstico de la madera.</li>
+        </ul>
+      </details>
+      <div class="acciones">
+        <label class="boton boton--principal" for="entrada-camara">Hacer fotografía</label>
+        <label class="boton boton--secundario" for="entrada-galeria">Elegir de la galería</label>
+        <input class="oculto" id="entrada-camara" type="file" accept="image/*" capture="environment">
+        <input class="oculto" id="entrada-galeria" type="file" accept="image/*">
+      </div>
+      <label class="opcion">
+        <input id="opcion-xai" type="checkbox" checked>
+        <span>Mostrar el mapa de activación (Grad-CAM)</span>
+      </label>
+      <label class="control" for="nota-captura">
+        <span>Nota breve de la captura (opcional, solo se guarda en este dispositivo)</span>
+        <input id="nota-captura" class="campo" type="text" maxlength="140" autocomplete="off" placeholder="Parcela, cepa o fila">
+      </label>
+      <p class="nota-privacidad">
+        La imagen se reduce y se recodifica en este dispositivo antes de enviarse,
+        de modo que los metadatos (incluida la ubicación GPS) no salen del teléfono.
+        El servidor la procesa en memoria y no la guarda. Sin cobertura, la fotografía
+        ya saneada queda en una cola local y se diagnostica al recuperar la señal.
+      </p>
+    </section>
+
+    <p id="estado" class="estado" role="status" aria-live="polite" hidden></p>
+
+    <section id="cola" class="tarjeta" aria-labelledby="titulo-cola" hidden>
+      <h2 id="titulo-cola">Cola de campo</h2>
+      <p id="cola-resumen"></p>
+      <p id="cola-conexion" class="nota-privacidad"></p>
+      <ul id="cola-lista" class="cola"></ul>
+      <div class="acciones">
+        <button id="cola-procesar" type="button" class="boton boton--principal">Procesar pendientes</button>
+        <button id="cola-vaciar" type="button" class="boton boton--secundario">Vaciar cola local</button>
+      </div>
+    </section>
+
+    <section id="cola-resultados" class="tarjeta" aria-labelledby="titulo-cola-resultados" hidden>
+      <h2 id="titulo-cola-resultados">Resultados de la cola</h2>
+      <ul id="cola-resultados-lista" class="cola"></ul>
+    </section>
+
+    <section id="resultado" class="tarjeta" aria-labelledby="titulo-resultado" hidden>
+      <h2 id="titulo-resultado" class="oculto">Resultado</h2>
+      <div id="insignia" class="insignia" data-tipo="">
+        <span id="insignia-texto" class="insignia__texto"></span>
+        <span id="insignia-detalle" class="insignia__detalle"></span>
+      </div>
+
+      <h3>Probabilidades calibradas</h3>
+      <ul id="barras" class="barras"></ul>
+      <p class="leyenda"><span class="leyenda__marca" aria-hidden="true"></span><span id="leyenda-umbral"></span></p>
+
+      <div id="avisos" class="avisos"></div>
+
+      <div id="visor-xai" hidden>
+        <h3>Mapa de activación Grad-CAM 7×7</h3>
+        <div class="visor__modos" role="group" aria-label="Modo de visualización">
+          <button type="button" class="modo" data-modo="superpuesto" aria-pressed="true">Superpuesto</button>
+          <button type="button" class="modo" data-modo="lado" aria-pressed="false">Lado a lado</button>
+          <button type="button" class="modo" data-modo="original" aria-pressed="false">Original</button>
+          <button type="button" class="modo" data-modo="mapa" aria-pressed="false">Mapa</button>
+        </div>
+        <div id="visor" class="visor" data-modo="superpuesto">
+          <figure class="visor__figura" id="fig-original">
+            <img id="img-original" alt="Fotografía analizada, redimensionada a 224 por 224 píxeles" width="224" height="224">
+            <figcaption id="pie-original"></figcaption>
+          </figure>
+          <figure class="visor__figura" id="fig-mapa">
+            <img id="img-mapa" alt="Mapa de activación Grad-CAM sobre la fotografía" width="224" height="224">
+            <figcaption>Mapa Grad-CAM 7×7</figcaption>
+          </figure>
+        </div>
+        <label class="control" for="opacidad">
+          <span>Opacidad del mapa: <output id="opacidad-valor" for="opacidad">60 %</output></span>
+          <input id="opacidad" type="range" min="0" max="100" step="5" value="60">
+        </label>
+        <p class="ayuda">
+          Las zonas en tonos cálidos (rojo y amarillo) son las que más han influido en la
+          clase candidata; las azuladas apenas contribuyen. Si el calor se concentra en el
+          fondo, en el suelo o en los bordes y no en el limbo foliar, el resultado es poco
+          fiable.
+        </p>
+      </div>
+
+      <p id="latencias" class="latencias"></p>
+    </section>
+
+    <details class="tarjeta ficha" id="ficha">
+      <summary>Ficha técnica del modelo</summary>
+      <div id="ficha-contenido" class="ficha__contenido">
+        <p>Cargando la ficha…</p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="pie">
+    <p>Herramienta de apoyo a la inspección visual. No sustituye el criterio de un técnico de campo.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Conjunto,Imágenes,Cobertura solo con τ,Cobertura latente (energía o Mahalanobis),Cobertura conjunta (puerta dual),Abstención total,Cota de Bonferroni (α total),Exactitud selectiva (puerta dual)
+Validación (ajuste de umbrales),619,0.9741518578352181,0.9741518578352181,0.9579967689822294,0.04200323101777059,0.05,1.0
+Test interno,631,0.9825673534072901,0.9762282091917591,0.9698890649762282,0.030110935023771823,0.05,0.9967320261437909

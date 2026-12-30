@@ -1,0 +1,18 @@
+Nivel,Subcategoría,Unidad de análisis,Imágenes,Unidades físicas,Imágenes aceptadas (solo τ),Unidades aceptadas (solo τ),Tasa de aceptación por unidad (solo τ),IC95 Clopper–Pearson inferior (solo τ),IC95 Clopper–Pearson superior (solo τ),Imágenes aceptadas (puerta dual),Unidades aceptadas (puerta dual),Tasa de aceptación por unidad (puerta dual),IC95 Clopper–Pearson inferior (puerta dual),IC95 Clopper–Pearson superior (puerta dual)
+NGLD · Bacterial Leaf Spot,(todas),imagen,100,100,43,43,0.43,0.3313910166313831,0.5328662616751536,43,43,0.43,0.3313910166313831,0.5328662616751536
+España · hojas de dominio (cobertura),(todas),espécimen físico,24,20,14,11,0.55,0.3152781330405486,0.7694221032240758,14,11,0.55,0.3152781330405486,0.7694221032240758
+España · OOD foliar,(todas),espécimen físico,15,11,14,10,0.9090909090909091,0.5872200830116173,0.9977010277861857,14,10,0.9090909090909091,0.5872200830116173,0.9977010277861857
+España · OOD foliar,clorosis_compactacion,espécimen físico,2,2,2,2,1.0,0.15811388300841903,1.0,2,2,1.0,0.15811388300841903,1.0
+España · OOD foliar,erinosis,espécimen físico,8,4,8,4,1.0,0.3976353643835254,1.0,8,4,1.0,0.3976353643835254,1.0
+España · OOD foliar,granizo,espécimen físico,2,2,2,2,1.0,0.15811388300841903,1.0,2,2,1.0,0.15811388300841903,1.0
+España · OOD foliar,insectos,espécimen físico,1,1,0,0,0.0,0.0,0.975,0,0,0.0,0.0,0.975
+España · OOD foliar,sintomas_no_determinados,espécimen físico,2,2,2,2,1.0,0.15811388300841903,1.0,2,2,1.0,0.15811388300841903,1.0
+España · OOD no foliar,(todas),espécimen físico,30,21,20,13,0.6190476190476191,0.38435439037864594,0.8189283744598268,20,13,0.6190476190476191,0.38435439037864594,0.8189283744598268
+España · OOD no foliar,erinosis,espécimen físico,1,1,0,0,0.0,0.0,0.975,0,0,0.0,0.0,0.975
+España · OOD no foliar,escoriosis,espécimen físico,2,2,1,1,0.5,0.01257911709342506,0.9874208829065749,1,1,0.5,0.01257911709342506,0.9874208829065749
+España · OOD no foliar,granizo,espécimen físico,3,3,1,1,0.3333333333333333,0.008403758659612645,0.9057006759497539,1,1,0.3333333333333333,0.008403758659612645,0.9057006759497539
+España · OOD no foliar,racimo,espécimen físico,5,5,3,3,0.6,0.14663279963467318,0.9472550494736831,3,3,0.6,0.14663279963467318,0.9472550494736831
+España · OOD no foliar,sarmiento,espécimen físico,2,2,2,2,1.0,0.15811388300841903,1.0,2,2,1.0,0.15811388300841903,1.0
+España · OOD no foliar,sequia_estres_hidrico,espécimen físico,5,3,4,2,0.6666666666666666,0.09429932405024613,0.9915962413403874,4,2,0.6666666666666666,0.09429932405024613,0.9915962413403874
+España · OOD no foliar,yesca_cepa,espécimen físico,6,2,5,2,1.0,0.15811388300841903,1.0,5,2,1.0,0.15811388300841903,1.0
+España · OOD no foliar,yesca_palo,espécimen físico,6,3,4,2,0.6666666666666666,0.09429932405024613,0.9915962413403874,4,2,0.6666666666666666,0.09429932405024613,0.9915962413403874

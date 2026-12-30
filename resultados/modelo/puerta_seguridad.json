@@ -1,0 +1,13 @@
+{
+  "tau": 0.9052605612983189,
+  "max_energy": -4.58992348584754,
+  "max_mahalanobis": 98.61170061301104,
+  "min_foliar_fraction": 0.22211380004882814,
+  "use_foliar_gate": false,
+  "alpha_total": 0.05,
+  "alpha_barrier": 0.025,
+  "validation_abstention_target": 0.05,
+  "validation_joint_coverage": 0.9579967689822294,
+  "embedding_dimension": 1280,
+  "covariance_shrinkage": 0.012750004618860646
+}

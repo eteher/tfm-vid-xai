@@ -1,0 +1,16 @@
+Comparación,Unidad,Puntuación,Positivos (n),Negativos (n),AUROC_OOD,IC95 AUROC inferior,IC95 AUROC superior,FPR@95TPR
+OOD intradominio NGLD: Bacterial Leaf Spot frente al test interno de NGLD,imagen (grupo dHash),Confianza calibrada (MSP),365,100,0.9368493150684931,0.9048798602392215,0.9632219594312105,0.29
+OOD intradominio NGLD: Bacterial Leaf Spot frente al test interno de NGLD,imagen (grupo dHash),Energía libre (−E),365,100,0.9292876712328767,0.896671468028275,0.9553867807607443,0.34
+OOD intradominio NGLD: Bacterial Leaf Spot frente al test interno de NGLD,imagen (grupo dHash),Distancia de Mahalanobis (−d),365,100,0.46745205479452057,0.40345897261794206,0.5283783599824939,1.0
+OOD intradominio de campo: especímenes OOD frente a hojas de dominio,espécimen físico,Confianza calibrada (MSP),20,32,0.478125,0.303125,0.6546875,0.96875
+OOD intradominio de campo: especímenes OOD frente a hojas de dominio,espécimen físico,Energía libre (−E),20,32,0.578125,0.4140625,0.7390625,0.96875
+OOD intradominio de campo: especímenes OOD frente a hojas de dominio,espécimen físico,Distancia de Mahalanobis (−d),20,32,0.3484375,0.2046875,0.5015625,1.0
+OOD intradominio de campo: OOD foliar frente a hojas de dominio,espécimen físico,Confianza calibrada (MSP),20,11,0.2909090909090909,0.12272727272727273,0.5,1.0
+OOD intradominio de campo: OOD foliar frente a hojas de dominio,espécimen físico,Energía libre (−E),20,11,0.37727272727272726,0.18181818181818182,0.6,1.0
+OOD intradominio de campo: OOD foliar frente a hojas de dominio,espécimen físico,Distancia de Mahalanobis (−d),20,11,0.6272727272727273,0.40443181818181867,0.8318181818181818,1.0
+OOD intradominio de campo: OOD no foliar frente a hojas de dominio,espécimen físico,Confianza calibrada (MSP),20,21,0.5761904761904761,0.38095238095238093,0.7547619047619047,0.9523809523809523
+OOD intradominio de campo: OOD no foliar frente a hojas de dominio,espécimen físico,Energía libre (−E),20,21,0.6833333333333333,0.5095238095238095,0.8380952380952381,0.9523809523809523
+OOD intradominio de campo: OOD no foliar frente a hojas de dominio,espécimen físico,Distancia de Mahalanobis (−d),20,21,0.20238095238095238,0.0761904761904762,0.35714285714285715,1.0
+Referencia entre dominios: test interno frente a todos los OOD,imagen (grupo dHash o espécimen),Confianza calibrada (MSP),631,145,0.9184545603584895,0.8872639965139842,0.9456318267061484,0.38620689655172413
+Referencia entre dominios: test interno frente a todos los OOD,imagen (grupo dHash o espécimen),Energía libre (−E),631,145,0.8997978031586426,0.8651994312352486,0.9305613673665859,0.42758620689655175
+Referencia entre dominios: test interno frente a todos los OOD,imagen (grupo dHash o espécimen),Distancia de Mahalanobis (−d),631,145,0.5051751461828515,0.4429319691497098,0.5675236799408233,0.9586206896551724

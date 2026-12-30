@@ -1,0 +1,12 @@
+Modelo,Condición,Conjunto,N,N con etiqueta de dominio,Exactitud,Macro-F1,Concordancia con la referencia (%),Δp máx.,Δp media,Concluyentes con τ calibrado (%)
+efficientnet_b0 desplegado,Referencia (canalización elegida),Test interno,631,631,0.9952456418383518,0.9957731243168202,,,,98.25673534072901
+efficientnet_b0 desplegado,Solo fondo (hoja borrada),Test interno,631,631,0.7321711568938193,0.7135775965651484,73.05863708399366,0.9877943121100734,0.1554725653581343,42.15530903328051
+efficientnet_b0 desplegado,"Canvas de la PWA (JPEG 0,88)",Test interno,631,631,0.993660855784469,0.9930313788258525,99.84152139461173,0.3418793267602681,0.0011837262640464698,98.57369255150554
+efficientnet_b0 desplegado,Redimensión anisótropa directa,Test interno,631,631,0.9952456418383518,0.9957731243168202,100.0,0.0005145397256867135,5.8000707167532256e-06,98.25673534072901
+efficientnet_b0 desplegado,Referencia (canalización elegida),Campo (exactitud sobre las imágenes de dominio),69,24,0.2916666666666667,0.1996904024767802,,,,69.56521739130434
+efficientnet_b0 desplegado,Solo fondo (hoja borrada),Campo (exactitud sobre las imágenes de dominio),69,24,0.375,0.23333333333333334,79.71014492753623,0.8844863982700547,0.10399787188042536,49.275362318840585
+efficientnet_b0 desplegado,"Canvas de la PWA (JPEG 0,88)",Campo (exactitud sobre las imágenes de dominio),69,24,0.2916666666666667,0.1996904024767802,100.0,0.05046321602927584,0.0032064895286382316,69.56521739130434
+efficientnet_b0 desplegado,Redimensión anisótropa directa,Campo (exactitud sobre las imágenes de dominio),69,24,0.2916666666666667,0.1996904024767802,100.0,0.0027491225225930727,9.817336087091686e-05,69.56521739130434
+Sonda logística (histogramas y GLCM),Solo fondo (hoja borrada),Test interno,631,631,0.93026941362916,0.9162118113546991,,,,81.61648177496038
+Sonda logística (histogramas y GLCM),Solo hoja con fondo neutro,Test interno,631,631,0.9223454833597464,0.9084060903446316,,,,71.31537242472267
+Predictor constante («sana»),Sin imagen,Test interno,631,631,0.4405705229793978,0.15291529152915292,,,,100.0

@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# Artefactos de Python
+# ---------------------------------------------------------------------------
+# Cachés de bytecode generadas por el intérprete
+__pycache__/
+*.pyc
+# Cachés de pytest y del linter ruff
+.pytest_cache/
+.ruff_cache/
+# Entornos virtuales locales del proyecto
+.venv/
+venv/
+
+# ---------------------------------------------------------------------------
+# Pesos de modelos (voluminosos; solo se versiona el modelo final exportado)
+# ---------------------------------------------------------------------------
+*.pth
+*.onnx
+# Excepción: el modelo exportado (~16 MB, muy por debajo del límite de GitHub)
+# se versiona para que la API funcione tras clonar el repositorio.
+!resultados/modelo/mejor_modelo.pth
+# Puntos de control intermedios generados durante el entrenamiento
+puntos_control/
+
+# ---------------------------------------------------------------------------
+# Conjuntos de datos públicos descargados de Mendeley Data (4.496 imágenes
+# crudas de NGLD y ESCA-dataset); se reconstruyen con el cuaderno a partir de
+# sus DOI, por lo que nunca se versionan.
+# ---------------------------------------------------------------------------
+datos/externos/
+datos/ngld/
+datos/esca_alessandrini/
+TFM_Vid_Datasets/
+
+# ---------------------------------------------------------------------------
+# Documentos de la memoria y archivos comprimidos (se entregan aparte)
+# ---------------------------------------------------------------------------
+*.docx
+*.pdf
+*.zip
+
+# ---------------------------------------------------------------------------
+# Ficheros del sistema operativo, secretos y configuración local
+# ---------------------------------------------------------------------------
+.DS_Store
+.env
+*.local.*
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Se mantienen bajo control de versiones (no se ignoran):
+#   datos/campo_espana_2026/, cuadernos/ y resultados/
+# ---------------------------------------------------------------------------

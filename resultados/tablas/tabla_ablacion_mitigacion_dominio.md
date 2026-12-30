@@ -1,0 +1,7 @@
+**Ablación del preprocesado en efficientnet_b0 (3 semillas; la elección usa solo validación)**
+
+| Variante | Elegida (solo validación) | Semillas | Macro-F1 validación (media) | Recall mínimo enfermas validación (media) | Pérdida de primer plano enfermas validación | Exceso medio en el fondo (validación) | Exceso medio en el fondo (validación, control sobre la entrada enmascarada) | Imágenes de test interno | Macro-F1 test (media) | Macro-F1 test (desv. típ.) | Exactitud test (media) | Exactitud sana esca_alessandrini (test) | Exactitud sana ngld (test) | Exceso de activación en el fondo · sana esca_alessandrini (test) | Exceso de activación en el fondo · sana ngld (test) | Exceso medio en el fondo (test) | Imágenes de campo de dominio | Exactitud campo de dominio (media) | Exactitud campo de dominio (desv. típ.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| crudo_anisotropo | sí | 3 | 0.9933 | 0.9830 | 0.0000 | -0.1839 | -0.1839 | 631 | 0.9920 | 0.0033 | 0.9926 | 1.0000 | 0.9861 | -0.0023 | -0.3585 | -0.1804 | 24 | 0.3056 | 0.0636 |
+| isotropo_256 | no | 3 | 0.9910 | 0.9785 | 0.0000 | -0.1424 | -0.1424 | 631 | 0.9813 | 0.0167 | 0.9863 | 0.9925 | 0.9769 | 0.0261 | -0.3134 | -0.1437 | 24 | 0.2222 | 0.1273 |
+| isotropo_exg_256 | no | 3 | 0.9886 | 0.9715 | 0.2887 | -0.2318 | -0.2402 | 631 | 0.9877 | 0.0040 | 0.9889 | 1.0000 | 0.9722 | -0.0116 | -0.4229 | -0.2173 | 24 | 0.4444 | 0.1339 |
